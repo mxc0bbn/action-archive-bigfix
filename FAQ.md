@@ -171,7 +171,7 @@ It runs as a scheduled task on a Windows BigFix Root Server and needs Python 3.8
 Yes. Assign scopes to the user by site, by issuer, or both. The user then sees only actions that match at least one scope, in lists, searches, details, and exports. A user without scopes sees everything.
 
 ### Does it support Active Directory or LDAP sign-in?
-No. Accounts are created and managed in Action Archive.
+Not yet. Accounts are created and managed in Action Archive. LDAP support, including Active Directory, is on the roadmap for a future release, but no date is set.
 
 ### Is there two-step verification?
 Yes. It works with any standard authenticator app, such as Google Authenticator, Microsoft Authenticator, or Authy. Users turn it on in **My Account**, and an administrator can require it for everyone.
