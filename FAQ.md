@@ -93,7 +93,7 @@ Not by default. It only reads actions and their results. The one change it can m
 No. Action Archive never creates or deploys actions. You can read the saved Action Script and relevance, and create a new action from them in the BigFix Console.
 
 ### Will collections slow down my BigFix server?
-A collection sends requests to the BigFix REST API, so the server does some extra work while it runs. Later collections read only new actions. You can schedule them for quiet hours and lower **Parallel Fetches**, the number of actions read at the same time (default 10).
+Potentially, yes, while a collection is running. It sends requests to the BigFix REST API, which gives the server extra work. The first collection has the most effect, because later ones read only new actions. To reduce the effect, schedule collections for quiet hours and lower **Parallel Fetches**, the number of actions read at the same time (default 10).
 
 ---
 
@@ -245,7 +245,7 @@ Your current data stays in place. Action Archive first saves a safety backup, th
 Use **Export for Migration** on the old server and **Import Migration** on the new one. The file holds the database and your saved credentials, encrypted with a passphrase you choose. Keep the passphrase safe: without it, the file cannot be opened.
 
 ### Can I rename the server?
-Avoid it. The saved passwords and tokens are encrypted with a key tied to the server, and the host name is part of it. After a rename, Action Archive can't read them and stops working at the next restart. If this has already happened, changing the name back restores access.
+Not safely. The saved passwords and tokens are encrypted with a key tied to the server, and the host name is part of it. After a rename, Action Archive can't read them and stops working at the next restart. If this has already happened, changing the name back restores access.
 
 ---
 
