@@ -4,7 +4,9 @@
 
 A self-hosted web application that collects, archives, and displays expired and stopped actions from a BigFix endpoint management server. Provides a searchable historical record with full action metadata, target details, scripts, relevance, and compliance reporting.
 
-> **Compatibility:** Action Archive is tested and supported with BigFix Platform through version 11.0.6.137.
+> **Compatibility:** Support includes BigFix Platform version 11.0.6.137 and newer.
+
+> **Have questions before you download or try it?** The **[Frequently Asked Questions](FAQ.md)** answer the most common ones about what Action Archive does, how it works with BigFix, and how to run it.
 
 ![Dashboard](docs/screenshots/01-dashboard-dark.png)
 
@@ -82,6 +84,8 @@ See [CHANGELOG.md](CHANGELOG.md) for a release history summary and [ACKNOWLEDGME
 ---
 
 ## Quick Start
+
+Not ready to install yet? The **[FAQ](FAQ.md)** answers common questions about requirements, collections, backups, and day-to-day operation.
 
 ### Prerequisites
 - Ubuntu Server 24.04 LTS or 26.04 LTS (amd64)
@@ -162,7 +166,7 @@ The Installation Guide and Administrator Guide (PDF) are also maintained in [`do
 
 | Component | Tested With |
 |---|---|
-| BigFix Platform | Tested and supported through version 11.0.6.137 (Root Server REST API) |
+| BigFix Platform | Support includes version 11.0.6.137 and newer (Root Server REST API) |
 | Ubuntu Server | 24.04 LTS, 26.04 LTS |
 | PostgreSQL | 16 on Ubuntu 24.04, 18 on Ubuntu 26.04 (installed automatically from the Ubuntu repositories) |
 | Browsers | Chrome, Edge, Firefox |
