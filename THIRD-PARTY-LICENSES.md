@@ -66,6 +66,8 @@ fetched.
 | psycopg2-binary | 2.9.9 | LGPL-3.0-or-later with OpenSSL exception, also available under the PostgreSQL License | © The Psycopg Team | https://www.psycopg.org/ |
 | alembic | 1.13.0 | MIT | © Mike Bayer | https://alembic.sqlalchemy.org/ |
 | PyJWT | 2.8.0 | MIT | © José Padilla | https://github.com/jpadilla/pyjwt |
+| pyotp | 2.9.0 | MIT | © Mark Percival, Nathan Reynolds, Andrey Kislyuk, and contributors | https://github.com/pyauth/pyotp |
+| qrcode | 7.4 | BSD-3-Clause | © Lincoln Loop | https://github.com/lincolnloop/python-qrcode |
 | bcrypt | 4.1.0 | Apache-2.0 | © The Python Cryptographic Authority | https://github.com/pyca/bcrypt |
 | passlib | 1.7.4 | BSD-3-Clause | © Assurance Technologies, LLC and contributors | https://passlib.readthedocs.io/ |
 | cryptography | 42.0.0 | Apache-2.0 OR BSD-3-Clause | © Individual contributors | https://cryptography.io/ |

@@ -14,23 +14,26 @@ A self-hosted web application that collects, archives, and displays expired and 
 
 BigFix Root Server accumulates thousands of expired actions over time. As the action history grows, the BigFix console becomes slower and harder to navigate, and historical action data is eventually pruned. **Action Archive** captures every expired or stopped action along with its targets, components, scripts, and relevance into a dedicated PostgreSQL database, giving you a permanent, searchable, exportable record of everything BigFix has ever run in your environment.
 
-It is designed to run alongside your BigFix infrastructure as a self-hosted appliance on a single Ubuntu server. There are no external dependencies, no cloud services, and no telemetry. The application speaks to your BigFix Root Server's REST API, archives what it finds, and presents it through a web interface.
+It is designed to run alongside your BigFix infrastructure as a self-hosted appliance on a single Ubuntu server. There are no external dependencies, no cloud services, and no telemetry. (Check for Update contacts GitHub only when an administrator asks for it, and sends nothing about your installation.) The application speaks to your BigFix Root Server's REST API, archives what it finds, and presents it through a web interface.
 
 ---
 
 ## Key Features
 
-- **Automated Collection:** Scheduled archiving of expired and stopped BigFix actions with complete metadata
+- **Automated Collection:** Scheduled archiving of expired and stopped BigFix actions with complete metadata, built for environments with very large Multi-Action Groups
 - **Action Browser:** Search, filter, sort, and export archived actions with full target details; collapsible filters sidebar and a column picker
 - **Dashboard:** Real-time statistics with counters and collection status
+- **Two-Step Verification:** Authenticator app codes with recovery codes and trusted browsers, optional or required for all users
 - **Role-Based Access Control:** Multiple roles with configurable scopes
 - **Session Management:** Configurable session timeouts and idle detection with a warning before sign-out
-- **Security Hardening:** Password policies, account lockout, IP rate limiting, login banners, encrypted credential storage
+- **Security Hardening:** Password policies, account lockout, rate limits for sign-ins and API keys, login banners, encrypted credential storage
 - **Audit Log:** Full audit trail of administrative actions with CSV and PDF export
-- **Backup & Restore:** One-click database backup and restore from the web interface
-- **Email Notifications:** Per-user notification preferences for security and collection events
+- **Backup & Restore:** Automatic daily or weekly backups, one-click backup, and a restore that checks the backup before it replaces anything
+- **Email Notifications:** Per-user notification preferences for security and collection events, and an optional daily, weekly, or monthly summary
 - **BigFix Console Cleanup:** Optional automatic deletion of archived actions from the BigFix console
 - **Health Monitoring:** Server Status light in the header, plus a system health endpoint with database, BigFix, disk, and memory status
+- **Troubleshooting:** One page with server checks, recent collection problems and their reasons, and a support bundle download
+- **Check for Update:** Compares your version with the latest release and shows what is new, on request
 - **API Key Management:** SHA-256 hashed API keys for programmatic access
 - **Dark and Light Themes:** Dark and Light theme toggle
 - **Windows Audit Agent:** Optional companion agent for endpoint audit data collection
@@ -85,7 +88,9 @@ See [CHANGELOG.md](CHANGELOG.md) for a release history summary and [ACKNOWLEDGME
 - Root or sudo access on the target server
 - Network access from the server to your BigFix Root Server's REST API
 - A dedicated BigFix **Master Operator** account for the collector
-- 4 GB RAM, 20 GB free disk space (minimum)
+- 4 GB RAM minimum, 8 GB recommended
+- 20 GB free disk space (minimum)
+- Port 443, or another web port of your choice, reachable from your users' browsers
 - 2 vCPU minimum, 4 vCPU recommended, x86-64 (amd64)
 
 ### Install
@@ -96,15 +101,19 @@ wget https://github.com/mxc0bbn/action-archive-bigfix/releases/latest/download/a
 
 # Extract
 tar -xzf action-archive-latest.tar.gz
-cd action-archive-bigfix-v1.6.0
+cd action-archive-bigfix-v1.7.0
 
 # Run the installer
 sudo bash install.sh
 ```
 
-The installer will prompt for the admin account, BigFix connection details, and SSL certificate options. Everything else (PostgreSQL, Nginx, systemd service, sudoers, application user, database schema) is configured automatically. Total install time is typically under five minutes on a clean Ubuntu host.
+The installer will prompt for the admin account, BigFix connection details, web port, and SSL certificate options. Everything else (PostgreSQL, Nginx, systemd service, sudoers, application user, database schema) is configured automatically. Total install time is typically under five minutes on a clean Ubuntu host.
 
-After installation, browse to `https://<your-server-ip>` and sign in with the admin credentials you provided during install.
+After installation, browse to `https://<your-server-ip>` (add `:port` if you chose a port other than 443) and sign in with the admin credentials you provided during install. Then set up two-step verification in My Account and choose an automatic backup schedule.
+
+### Upgrade
+
+Take a snapshot of the server, extract the new release, and run `sudo bash install.sh`. The installer finds the existing installation and offers to upgrade it. Version 1.7.0 can be installed directly over version 1.5.0 or later. Data, settings, credentials, and the web port are kept.
 
 For full step-by-step instructions, prerequisites, and troubleshooting, see the **[Installation Guide PDF](docs/ActionArchive-Installation-Guide.pdf)**.
 
@@ -130,10 +139,11 @@ The application binaries are compiled to native shared libraries (Cython) for pe
 
 Action Archive ships with security as a default posture, not an afterthought:
 
+- **Two-step verification**
 - **Encrypted credential storage**
 - **HTTPS by default**
-- **Hardened file permissions**
-- **Process isolation**
+- **Hardened file permissions:** the service cannot change its own program files
+- **Process isolation:** the application has no superuser rights in the database
 - **Audit logging**
 
 ---

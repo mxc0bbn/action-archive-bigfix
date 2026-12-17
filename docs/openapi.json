@@ -1,9 +1,9 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "Action Archive for BigFix Platform \u2014 REST API",
+    "title": "Action Archive for BigFix Platform: REST API",
     "description": "REST API for the Action Archive for BigFix Platform.\n\n## Authentication\n\nTwo authentication schemes are supported:\n\n1. **Bearer JWT** (`Authorization: Bearer <token>`). The primary mechanism. Obtain a token from `POST /api/auth/login`, then include it on every subsequent request. Used by the web UI and recommended for all programmatic integration.\n2. **`X-API-Key` header**. Exclusive to the two Audit Agent endpoints (`GET /api/admin/deleted-action-ids` and `POST /api/admin/deleted-actions`). Keys are created and managed under Administration \u2192 System Settings \u2192 API Keys.\n\n## Unauthenticated endpoints\n\nThe following endpoints do not require authentication: `/api/health`, `/api/auth/login`, `/api/auth/login-config`, `/api/auth/password-policy`, `/api/auth/forgot-password`, `/api/auth/reset-password`.",
-    "version": "1.6.0"
+    "version": "1.7.0"
   },
   "paths": {
     "/api/auth/login-config": {
@@ -32,7 +32,7 @@
           "Authentication"
         ],
         "summary": "Login",
-        "description": "Authenticate user and return JWT token.",
+        "description": "Check the password. Returns a session, or the next sign-in step.",
         "operationId": "login_api_auth_login_post",
         "requestBody": {
           "content": {
@@ -49,9 +49,7 @@
             "description": "Successful Response",
             "content": {
               "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/TokenSchema"
-                }
+                "schema": {}
               }
             }
           },
@@ -354,16 +352,9 @@
           {
             "name": "authorization",
             "in": "header",
-            "required": false,
+            "required": true,
             "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
+              "type": "string",
               "title": "Authorization"
             }
           }
@@ -412,16 +403,9 @@
           {
             "name": "authorization",
             "in": "header",
-            "required": false,
+            "required": true,
             "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
+              "type": "string",
               "title": "Authorization"
             }
           }
@@ -1621,6 +1605,63 @@
         "summary": "Get Collection Log",
         "description": "Get detailed log entries for a specific collection run.",
         "operationId": "get_collection_log_api_admin_collections__collection_id__log_get",
+        "parameters": [
+          {
+            "name": "collection_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Collection Id"
+            }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/collections/{collection_id}/log/export/csv": {
+      "get": {
+        "tags": [
+          "Admin"
+        ],
+        "summary": "Export Collection Run Csv",
+        "description": "Export the messages of one collection run as CSV.",
+        "operationId": "export_collection_run_csv_api_admin_collections__collection_id__log_export_csv_get",
         "parameters": [
           {
             "name": "collection_id",
@@ -3119,7 +3160,7 @@
           "Admin"
         ],
         "summary": "Export Audit Log Pdf",
-        "description": "Export audit log entries as PDF.",
+        "description": "Export the newest audit log entries as PDF.",
         "operationId": "export_audit_log_pdf_api_admin_audit_log_export_pdf_get",
         "parameters": [
           {
@@ -3282,7 +3323,7 @@
           "Admin"
         ],
         "summary": "Delete Actions From Bigfix",
-        "description": "Delete actions from the BigFix console (marks them as deleted in BigFix).\nDoes NOT delete from our archive \u2014 only removes from BigFix console view.\n\nModes:\n- action_ids: Delete specific actions by their archive DB IDs\n- all_archived: Delete ALL archived actions that are stopped/expired and still in BigFix",
+        "description": "Delete actions from the BigFix console (marks them as deleted in BigFix).\nDoes NOT delete from our archive, only removes from BigFix console view.\n\nModes:\n- action_ids: Delete specific actions by their archive DB IDs\n- all_archived: Delete ALL archived actions that are stopped/expired and still in BigFix",
         "operationId": "delete_actions_from_bigfix_api_admin_actions_delete_from_bigfix_post",
         "parameters": [
           {
@@ -4540,7 +4581,7 @@
           "Admin"
         ],
         "summary": "Get Application Log",
-        "description": "Read application log entries from journalctl.\nReturns structured log entries for the bigfix-archive service.",
+        "description": "Read the service log from the systemd journal, including the reason the\nservice last stopped. Filters apply before the line limit.",
         "operationId": "get_application_log_api_admin_application_log_get",
         "parameters": [
           {
@@ -4582,7 +4623,7 @@
             "required": false,
             "schema": {
               "type": "integer",
-              "maximum": 2000,
+              "maximum": 5000,
               "minimum": 10,
               "default": 200,
               "title": "Lines"
@@ -4595,7 +4636,8 @@
             "schema": {
               "anyOf": [
                 {
-                  "type": "string"
+                  "type": "string",
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}([ T]\\d{2}:\\d{2}(:\\d{2})?)?$"
                 },
                 {
                   "type": "null"
@@ -4604,6 +4646,81 @@
               "title": "Since"
             }
           },
+          {
+            "name": "until",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}([ T]\\d{2}:\\d{2}(:\\d{2})?)?$"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Until"
+            }
+          },
+          {
+            "name": "hide_requests",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": true,
+              "title": "Hide Requests"
+            }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/support-bundle": {
+      "get": {
+        "tags": [
+          "Admin"
+        ],
+        "summary": "Download Support Bundle",
+        "description": "Download a zip of diagnostics to send with a problem report.",
+        "operationId": "download_support_bundle_api_admin_support_bundle_get",
+        "parameters": [
           {
             "name": "authorization",
             "in": "header",
@@ -4899,8 +5016,257 @@
           "Admin"
         ],
         "summary": "Create Backup",
-        "description": "Create a new database backup using pg_dump.",
+        "description": "Create a database backup. Runs in a worker thread, so the application\nstays responsive, and continues if the browser disconnects.",
         "operationId": "create_backup_api_admin_backups_post",
+        "parameters": [
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/calendar-jobs": {
+      "get": {
+        "tags": [
+          "Admin"
+        ],
+        "summary": "Get Calendar Jobs",
+        "description": "When the automatic backup and the summary email run next.",
+        "operationId": "get_calendar_jobs_api_admin_calendar_jobs_get",
+        "parameters": [
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/report/send": {
+      "post": {
+        "tags": [
+          "Admin"
+        ],
+        "summary": "Send Report Now",
+        "description": "Send the summary email now, to check the recipients and the content.",
+        "operationId": "send_report_now_api_admin_report_send_post",
+        "parameters": [
+          {
+            "name": "period",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^(daily|weekly|monthly)$",
+              "default": "weekly",
+              "title": "Period"
+            }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/update-check": {
+      "get": {
+        "tags": [
+          "Admin"
+        ],
+        "summary": "Get Update Check",
+        "description": "The last answer. Does not contact anyone.",
+        "operationId": "get_update_check_api_admin_update_check_get",
+        "parameters": [
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Admin"
+        ],
+        "summary": "Run Update Check",
+        "description": "Ask GitHub for the newest release. The page asks for consent first.",
+        "operationId": "run_update_check_api_admin_update_check_post",
+        "parameters": [
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/backups/progress": {
+      "get": {
+        "tags": [
+          "Admin"
+        ],
+        "summary": "Backup Progress",
+        "description": "Progress of the running backup or restore, or the result of the last one.",
+        "operationId": "backup_progress_api_admin_backups_progress_get",
         "parameters": [
           {
             "name": "authorization",
@@ -5061,7 +5427,7 @@
           "Admin"
         ],
         "summary": "Restore Backup",
-        "description": "Restore database from a backup file. THIS IS DESTRUCTIVE.",
+        "description": "Replace the database with a backup. The live database stays in place\nuntil the backup has been restored and checked.",
         "operationId": "restore_backup_api_admin_backups__filename__restore_post",
         "parameters": [
           {
@@ -5314,7 +5680,7 @@
           "Admin"
         ],
         "summary": "Export Application Log Csv",
-        "description": "Export application (journalctl) log entries as CSV.",
+        "description": "Export the service log as CSV, with the same filters as the page.",
         "operationId": "export_application_log_csv_api_admin_application_log_export_csv_get",
         "parameters": [
           {
@@ -5369,13 +5735,41 @@
             "schema": {
               "anyOf": [
                 {
-                  "type": "string"
+                  "type": "string",
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}([ T]\\d{2}:\\d{2}(:\\d{2})?)?$"
                 },
                 {
                   "type": "null"
                 }
               ],
               "title": "Since"
+            }
+          },
+          {
+            "name": "until",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}([ T]\\d{2}:\\d{2}(:\\d{2})?)?$"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Until"
+            }
+          },
+          {
+            "name": "hide_requests",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": true,
+              "title": "Hide Requests"
             }
           },
           {
@@ -6709,6 +7103,7 @@
         "properties": {
           "file": {
             "type": "string",
+            "format": "binary",
             "contentMediaType": "application/octet-stream",
             "title": "File"
           },
@@ -6728,11 +7123,13 @@
         "properties": {
           "certificate": {
             "type": "string",
+            "format": "binary",
             "contentMediaType": "application/octet-stream",
             "title": "Certificate"
           },
           "private_key": {
             "type": "string",
+            "format": "binary",
             "contentMediaType": "application/octet-stream",
             "title": "Private Key"
           }
@@ -7224,6 +7621,11 @@
           "confirm_passphrase": {
             "type": "string",
             "title": "Confirm Passphrase"
+          },
+          "current_password": {
+            "type": "string",
+            "title": "Current Password",
+            "default": ""
           }
         },
         "type": "object",
@@ -7512,34 +7914,6 @@
           "recipient"
         ],
         "title": "TestEmailSchema"
-      },
-      "TokenSchema": {
-        "properties": {
-          "access_token": {
-            "type": "string",
-            "title": "Access Token"
-          },
-          "token_type": {
-            "type": "string",
-            "title": "Token Type",
-            "default": "bearer"
-          },
-          "expires_at": {
-            "type": "string",
-            "format": "date-time",
-            "title": "Expires At"
-          },
-          "user": {
-            "$ref": "#/components/schemas/UserSchema"
-          }
-        },
-        "type": "object",
-        "required": [
-          "access_token",
-          "expires_at",
-          "user"
-        ],
-        "title": "TokenSchema"
       },
       "UserCreateSchema": {
         "properties": {

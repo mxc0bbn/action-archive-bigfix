@@ -6,6 +6,46 @@ The format follows [Keep a Changelog](https://keepachangelog.com/).
 For full release notes (upgrade instructions, assets, checksums) see the
 [Releases page](https://github.com/mxc0bbn/action-archive-bigfix/releases).
 
+## [v1.7.0] - 2026-12-17
+
+### Added
+- Two-step verification with an authenticator app: recovery codes, trusted browsers, a setting to require it for all users, an administrator reset, and a server command for recovery.
+- Automatic backups, daily or weekly, with a limit on how many are kept and an email when one fails.
+- Summary email: daily, weekly, or monthly.
+- Check for Update on the About page. The automatic check every 30 days is off by default.
+- Troubleshooting page under Administration > Logs, with server checks, recent collection problems, and a support bundle download.
+- Web port setting, during installation and in System Settings.
+- Parallel Fetches setting, to choose how many actions are read from BigFix at the same time.
+- Request limit for each API key.
+- CSV export for the messages of a single collection run.
+- Memory and Result storage checks in the Server Status light.
+
+### Changed
+- Actions are saved as they are read. An interrupted collection keeps its progress, says why it stopped, and the next one continues with the rest.
+- Backups are compressed (.sql.gz), have no time limit, and show their progress.
+- A restore checks the backup and builds a new database before it replaces the current one. Backups from earlier versions are brought up to date.
+- Changing a password signs out that account's other sessions. A user who must change the password cannot do anything else first.
+- Changing the BigFix, database, or mail server asks for its password again. Exporting a migration file asks for the account password.
+- Migration files are compressed. Files made by this version need version 1.7.0 or later to import; older files still work.
+- PDF exports hold up to 5,000 rows and say when there are more. CSV exports have no limit.
+- The Application Log has a date range, hides routine web requests by default, and searches the whole period.
+- The Collection Log can be filtered by "Completed with Errors" and "Cancelled".
+- The installer waits for Ubuntu's own updates to finish, and warns when the server has less than 4 GB of memory.
+
+### Fixed
+- Collections no longer run out of memory on very large Multi-Action Groups.
+- Monthly database storage is now prepared automatically. Before, only the installer did this, so a server not upgraded for about a year would have stopped saving results.
+- Actions that cannot be read are named in the log, and the run shows "Completed with errors".
+- Service crashes appear under "Errors Only" in the Application Log.
+- PDF exports no longer fail when a name contains characters such as `<`.
+- Certificates with EC keys can be uploaded.
+- The Server Status light follows the Verify SSL setting.
+- A custom database user name works with every feature.
+- The installer no longer stops when the `bigfixapp` group exists without the user, and no longer shows a false 502 warning while the application is starting.
+
+### Security
+- Security hardening for sign-in, sessions, stored credentials, backup and restore, certificates, and file permissions.
+
 ## [v1.6.0] - 2026-11-19
 
 ### Added
