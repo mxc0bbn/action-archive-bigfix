@@ -6,6 +6,26 @@ The format follows [Keep a Changelog](https://keepachangelog.com/).
 For full release notes (upgrade instructions, assets, checksums) see the
 [Releases page](https://github.com/mxc0bbn/action-archive-bigfix/releases).
 
+## [v1.7.1] - 2026-12-27
+
+### Added
+- Pending Restart count in an action's Target Summary.
+- An explanation under every setting on the System Settings pages.
+- The sign-in page hides "Forgot Password?" when "Password Reset Requests" is set to Disabled.
+
+### Fixed
+- A result showed "Pending Restart" after the computer had restarted, where the BigFix Console showed the final result. This affected actions that returned exit code 3010 in versions 1.4.0 through 1.7.0. The status now comes only from what BigFix reports.
+- For a Multi-Action Group, each computer's result is now the group's own result from BigFix.
+- On a new installation, some settings showed an empty box or the wrong choice although the application used its defaults. Every setting now shows the value in use.
+- On a new installation, emails for account lockouts, failed collections, and changed passwords were not sent until the Notifications page had been saved once.
+- The progress box no longer shows "Completed" for a moment when a collection starts.
+- Address fields on the settings pages are wide enough to read. A long address in the Web Port section stays inside its panel. Collection hour boxes stay readable under the pointer in the dark theme.
+
+### Changed
+- The upgrade corrects the affected results in an existing archive and recalculates the counts. It needs no connection to BigFix. Backups from earlier versions are corrected when they are restored.
+- The first collection after the upgrade checks every archived action that is still in the Console against BigFix and updates whatever differs. It takes about as long as a first full collection; let it run off-peak or overnight. The installer says so before it proceeds.
+- The help text for automatic Console cleanup says that it removes every archived action still in the Console.
+
 ## [v1.7.0] - 2026-12-17
 
 ### Added

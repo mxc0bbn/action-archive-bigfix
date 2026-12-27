@@ -65,7 +65,13 @@ The name, site, issuer, status, dates, Action Script, and relevance, the member 
 No. The archive keeps the results as they were when the action was collected. If a computer reports to BigFix later, the archived result stays the same.
 
 ### What does "Pending Restart" mean?
-The action completed on that computer, but the computer must restart to finish it. Action Archive uses the exit code reported by BigFix (3010) to show this status.
+The action ran on that computer, but the computer must restart to finish it. Action Archive shows this status when BigFix reports that the action is waiting for a restart, the same as the BigFix Console.
+
+### Some results changed from Pending Restart to Completed after I upgraded to 1.7.1. Why?
+Versions 1.4.0 through 1.7.0 kept showing Pending Restart after the computer had restarted, when the action had returned exit code 3010. Version 1.7.1 takes the status only from what BigFix reports and corrected your archive during the upgrade.
+
+### Why was the first collection after upgrading to 1.7.1 so long?
+It checked every archived action that is still in the BigFix Console against BigFix once more and updated whatever differed. This happens one time. Later collections take their usual time.
 
 ### Why does an action show "N/A" as its site?
 The Fixlet the action came from was probably deleted before the action was collected, so BigFix could no longer name its site.
@@ -181,6 +187,12 @@ Use one of the 10 recovery codes you saved during setup. If you don't have those
 
 ### Why am I signed out when I'm still working?
 Action Archive signs you out after a period without activity, 30 minutes by default. Only activity in its own browser tab counts. A warning appears first, and an administrator can change the time.
+
+### Can users reset their own password?
+Yes, when a mail server is configured and the user has an email address. The user clicks **Forgot Password?** on the sign-in page and receives a link that is valid for 15 minutes.
+
+### Can I turn self-service password reset off?
+Yes. Set **Password Reset Requests** to Disabled under System Settings > Notifications. The sign-in page then no longer shows **Forgot Password?**, and an administrator resets passwords under User Management.
 
 ### An account is locked. How do I unlock it?
 Wait for the lockout to end (15 minutes by default), or ask an administrator to click **Unlock** in the user list.
