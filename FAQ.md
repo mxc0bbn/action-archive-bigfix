@@ -286,7 +286,11 @@ You do, with Ubuntu's regular updates. They are standard Ubuntu packages and are
 No. It is self-hosted, with no cloud services and no telemetry. **Check for Update** contacts GitHub only when an administrator clicks it or turns on the automatic check, and it sends nothing about your installation.
 
 ### Has Action Archive had a security assessment?
-Yes. An initial security assessment of the core components was performed on an earlier version. The most recent versions have not yet been through the same assessment. As new versions are released, new assessments will be scheduled to maintain a consistent watch for vulnerabilities.
+Yes, two kinds.
+- **Source code review:** the source of an earlier version went through a security assessment of its core components.
+- **Penetration test:** version 1.7.1, installed and running, was tested internally in December 2026. The test attacked it from the network without an account (black box) and with a read-only account (grey box).
+
+Improvements that come from these assessments ship in later releases as security hardening, so stay on the latest version. New assessments are scheduled as versions are released.
 
 ### What does the support bundle contain, and is it sent automatically?
 It is never sent automatically. An administrator downloads it as a zip file and decides whether to share it. It contains logs, settings, and system details. Passwords, tokens, keys, and the BigFix server address are removed, but the logs can still contain computer names, user names, action names, and IP addresses. Review it before you share it.
