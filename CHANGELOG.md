@@ -6,6 +6,25 @@ The format follows [Keep a Changelog](https://keepachangelog.com/).
 For full release notes (upgrade instructions, assets, checksums) see the
 [Releases page](https://github.com/mxc0bbn/action-archive-bigfix/releases).
 
+## [v1.7.2] - 2026-12-28
+
+### Added
+- An action's window shows who stopped the action and when, the date it ends, and the Fixlet, Task or Baseline it was created from. The action export has the same columns.
+- Every collection reads these details for all archived actions that are still in the BigFix Console, so the first collection after the upgrade fills them in.
+- A Logs tab for auditors, with the audit log, the collection, application and server logs, Performance, and Troubleshooting. Read and export only.
+
+### Changed
+- Security hardening.
+- A failed sign-in always answers "Invalid username or password". The number of attempts left is no longer shown.
+- One email at the first failed sign-in and one when the account is locked, in place of one for each attempt.
+- Password reset requests are limited: five in 15 minutes from one address, three emails in 15 minutes for one account.
+- Collection history, logs, schedule status, pruning history and certificate details are for administrators and auditors. The Dashboard stays for every role; viewers no longer see who started a collection.
+- `/api/dashboard` and `/api/collections/progress` serve every signed-in user. The earlier paths under `/api/admin` need the administrator or auditor role.
+- The Prune Now window and the Retention Period setting say that a pruned action which is still in the BigFix Console is archived again by the next collection.
+
+### Fixed
+- The guide and the FAQ described scopes wrongly: a viewer without scopes sees no actions, and site and issuer scopes must both match. The application is unchanged.
+
 ## [v1.7.1] - 2026-12-27
 
 ### Added

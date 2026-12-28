@@ -59,7 +59,10 @@ Expired and stopped actions build up in BigFix over time and make the Console sl
 Expired and stopped actions, including Multi-Action Groups and baselines. Open actions are not collected until they expire or someone stops them.
 
 ### What is saved with each action?
-The name, site, issuer, status, dates, Action Script, and relevance, the member actions of a group or baseline, and the result for every targeted computer.
+The name, site, issuer, status, dates, Action Script, and relevance, the member actions of a group or baseline, and the result for every targeted computer. From version 1.7.2 it also saves who stopped the action and when, the date it ends, and the Fixlet, Task, or Baseline it was created from.
+
+### Why do some actions show no stop time, end date, or source?
+BigFix reports these details only while an action is still in the BigFix Console. An action that was removed from the Console before version 1.7.2 has none. For the others, the first collection after the upgrade fills them in. An action shows a source only when it was created from a Fixlet, Task, or Baseline that BigFix still has.
 
 ### Do the results change after an action is archived?
 No. The archive keeps the results as they were when the action was collected. If a computer reports to BigFix later, the archived result stays the same.
@@ -170,11 +173,11 @@ It runs as a scheduled task on a Windows BigFix Root Server and needs Python 3.8
 
 ### What can each role do?
 - **Viewer:** searches, views, and exports archived actions.
-- **Auditor:** the same, plus the audit log and the deleted actions list.
+- **Auditor:** the same for every action, plus the deleted actions list and a **Logs** tab with the audit log, the collection, application, and server logs, Performance, and Troubleshooting. An auditor cannot change anything.
 - **Admin:** everything, including users, settings, collections, and backups.
 
 ### Can I limit which actions a user sees?
-Yes. Assign scopes to the user by site, by issuer, or both. The user then sees only actions that match at least one scope, in lists, searches, details, and exports. A user without scopes sees everything.
+Yes. Assign scopes to the user by site, by issuer, or both. The user then sees only matching actions, in lists, searches, details, and exports. With both kinds of scope, an action must match one of the sites and one of the issuers. A viewer without scopes sees no actions, so give each viewer at least one. Admins and auditors always see everything.
 
 ### Does it support Active Directory or LDAP sign-in?
 Not yet. Accounts are created and managed in Action Archive. LDAP support, including Active Directory, is on the roadmap for a future release, but no date is set.
@@ -221,7 +224,7 @@ Yes. Choose it during installation, or change it later under **Connections**. Th
 ## 9. Email and Notifications
 
 ### Who receives the notification emails?
-The person concerned. For example, a collection email goes to the user who started the collection, and a lockout email goes to the owner of the locked account. Emails about scheduled collections and failed automatic backups go to the recipient list that an administrator sets.
+The person concerned. For example, a collection email goes to the user who started the collection, and a lockout email goes to the owner of the locked account. Failed sign-ins send that owner one email at the first wrong password and one when the account is locked. Emails about scheduled collections and failed automatic backups go to the recipient list that an administrator sets.
 
 ### Why am I not receiving emails?
 All of these must be in place:
