@@ -117,7 +117,7 @@ After installation, browse to `https://<your-server-ip>` (add `:port` if you cho
 
 ### Upgrade
 
-Take a snapshot of the server, extract the new release, and run `sudo bash install.sh`. The installer finds the existing installation and offers to upgrade it. Version 1.7.0 can be installed directly over version 1.5.0 or later. Data, settings, credentials, and the web port are kept.
+Take a snapshot of the server, extract the new release, and run `sudo bash install.sh`. The installer finds the existing installation and offers to upgrade it. Version 1.7.3 can be installed directly over version 1.5.0 or later. Data, settings, credentials, and the web port are kept.
 
 For full step-by-step instructions, prerequisites, and troubleshooting, see the **[Installation Guide PDF](docs/ActionArchive-Installation-Guide.pdf)**.
 
