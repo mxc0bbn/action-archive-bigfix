@@ -8,6 +8,8 @@ A self-hosted web application that collects, archives, and displays expired and 
 
 > **Have questions before you download or try it?** The **[Frequently Asked Questions](FAQ.md)** answer the most common ones about what Action Archive does, how it works with BigFix, and how to run it.
 
+> **Prefer to watch first?** The **[Getting Started video series](https://www.youtube.com/playlist?list=PLC99fKJ7hlcY)** shows Action Archive at work in seven short videos: what it does, installation, the first collection, the Actions tab, user management, Console cleanup, and upgrades.
+
 ![Dashboard](docs/screenshots/01-dashboard-dark.png)
 
 ---
