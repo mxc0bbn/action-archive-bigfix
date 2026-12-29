@@ -64,6 +64,21 @@ The name, site, issuer, status, dates, Action Script, and relevance, the member 
 ### Why do some actions show no stop time, end date, or source?
 BigFix reports these details only while an action is still in the BigFix Console. An action that was removed from the Console before version 1.7.2 has none. For the others, the first collection after the upgrade fills them in. An action shows a source only when it was created from a Fixlet, Task, or Baseline that BigFix still has.
 
+### How are Multi-Action Groups and baselines counted?
+As one action each, the same as in the BigFix Console. The member actions of a group or baseline are stored with their own results, but from version 1.7.3 they are not counted in **Total Actions** or **Single Actions** on the Dashboard. Their number is shown under **Multi-Action Groups**.
+
+### Where are the member actions of a group or baseline?
+Open the group and look under **Member Actions**. To list them beside the other actions, set **Member Actions** to **Shown** in the filters of the Actions tab; they are labelled **Member**. A search by name or ID always finds them. Exports contain what the list shows.
+
+### How do I see how each member action of a group went?
+Open the group. The **Member Actions** table shows, for each member, how many computers were targeted and how many completed, failed, are pending a restart, or were not relevant. A failure count is highlighted in red. Click **View** to see each computer. From version 1.7.3 the table no longer shows a status for each member, because a member's status only repeats its group's.
+
+### Why does an Expired action show that it was stopped?
+An operator stopped it before its end date. Once the end date passes, BigFix reports the action as Expired but keeps the stop time and the operator, and Action Archive shows both. An action that ran out on its own shows no stop.
+
+### Why does a member action show "Group Stopped"?
+BigFix records a stop on the group or baseline, not on its member actions. From version 1.7.3 a member's window shows when its group was stopped and by whom.
+
 ### Do the results change after an action is archived?
 No. The archive keeps the results as they were when the action was collected. If a computer reports to BigFix later, the archived result stays the same.
 

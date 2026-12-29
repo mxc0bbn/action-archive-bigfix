@@ -6,6 +6,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com/).
 For full release notes (upgrade instructions, assets, checksums) see the
 [Releases page](https://github.com/mxc0bbn/action-archive-bigfix/releases).
 
+## [v1.7.3] - 2026-12-28
+
+### Changed
+- A Multi-Action Group or baseline is listed as one action, as in the BigFix Console. Its member actions are left out of the Actions list and the exports unless you choose to show them. A search still finds them.
+- A member action is labelled "Member", not "Single". The Type filter has a matching choice.
+- On the Dashboard, Total Actions and Single Actions no longer include member actions. Their number is shown under Multi-Action Groups. The summary email counts the same way.
+- In a group's window, the Member Actions table shows for each member how many computers completed, failed, are pending a restart, or were not relevant. A failure count is highlighted in red. The Status column, which only repeated the group's status, is gone.
+- The action window is wider, so long member names fit.
+- A member action's window shows when its group was stopped and by whom. BigFix records a stop on the group only.
+- Nothing stored changes: member actions and their results stay in the archive and open from their group.
+
 ## [v1.7.2] - 2026-12-28
 
 ### Added
