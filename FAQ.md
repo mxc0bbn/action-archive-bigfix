@@ -282,7 +282,7 @@ Not safely. The saved passwords and tokens are encrypted with a key tied to the 
 ## 11. Upgrades
 
 ### How do I upgrade?
-Take a snapshot of the server, extract the new release, run the installer, and choose **Upgrade**. Version 1.7.0 installs directly over version 1.5.0 or later. The web interface is unavailable for about a minute.
+Take a snapshot of the server, extract the new release, run the installer, and choose **Upgrade**. Version 1.7.3 installs directly over version 1.5.0 or later. The web interface is unavailable for about a minute.
 
 ### Do I lose anything when I upgrade?
 No. An upgrade keeps your archived actions, users, settings, credentials, and web port. Changes you made by hand to the Nginx site file are replaced.
